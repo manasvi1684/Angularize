@@ -1,0 +1,59 @@
+<!-- 
+  REFERENCE IMPLEMENTATION - Perfect Angular Template
+  
+  Key Points:
+  - Use [(ngModel)] for two-way binding
+  - Use *ngFor for lists
+  - Use *ngIf for conditionals
+  - Escape @ symbols as &#64;
+  - Use (click) for event handlers
+-->
+
+<div class="container">
+    <h2>Example Form</h2>
+
+    <!-- Form with two-way binding -->
+    <form (submit)="onSubmit()">
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" [(ngModel)]="formData.name" name="name" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" [(ngModel)]="formData.email" name="email" placeholder="your&#64;email.com">
+            <!-- Note: @ is escaped as &#64; -->
+        </div>
+
+        <div class="form-group">
+            <label>Message</label>
+            <textarea [(ngModel)]="formData.message" name="message" rows="4"></textarea>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- Live preview of form data -->
+    <div class="preview">
+        <h3>Live Preview</h3>
+        <p><strong>Name:</strong> {{ formData.name }}</p>
+        <p><strong>Email:</strong> {{ formData.email }}</p>
+        <p><strong>Message:</strong> {{ formData.message }}</p>
+    </div>
+
+    <!-- List with *ngFor -->
+    <div class="items-section">
+        <h3>Items</h3>
+        <button (click)="addItem()">Add Item</button>
+
+        <ul>
+            <li *ngFor="let item of items; let i = index">
+                {{ item }}
+                <button (click)="removeItem(i)">Remove</button>
+            </li>
+        </ul>
+
+        <!-- Conditional rendering with *ngIf -->
+        <p *ngIf="items.length === 0">No items yet. Click "Add Item" to start.</p>
+    </div>
+</div>

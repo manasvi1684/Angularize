@@ -1,0 +1,95 @@
+<div class="resume-builder-container">
+  <h1>Resume Builder</h1>
+
+  <form (ngSubmit)="submitResume()" #resumeForm="ngForm">
+
+    <section class="card">
+      <h2>Personal Information</h2>
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" [(ngModel)]="resumeData.personalInfo.name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" [(ngModel)]="resumeData.personalInfo.email" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" name="phone" [(ngModel)]="resumeData.personalInfo.phone">
+      </div>
+      <div class="form-group">
+        <label for="linkedin">LinkedIn Profile:</label>
+        <input type="url" id="linkedin" name="linkedin" [(ngModel)]="resumeData.personalInfo.linkedin">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Summary</h2>
+      <div class="form-group">
+        <textarea id="summary" name="summary" [(ngModel)]="resumeData.summary" rows="5"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Experience</h2>
+      <div *ngFor="let exp of resumeData.experience; let i = index" class="experience-item">
+        <h3>Experience #{{i + 1}}</h3>
+        <div class="form-group">
+          <label for="exp-title-{{i}}">Job Title:</label>
+          <input type="text" id="exp-title-{{i}}" name="exp-title-{{i}}" [(ngModel)]="exp.title">
+        </div>
+        <div class="form-group">
+          <label for="exp-company-{{i}}">Company:</label>
+          <input type="text" id="exp-company-{{i}}" name="exp-company-{{i}}" [(ngModel)]="exp.company">
+        </div>
+        <div class="form-group">
+          <label for="exp-duration-{{i}}">Duration:</label>
+          <input type="text" id="exp-duration-{{i}}" name="exp-duration-{{i}}" [(ngModel)]="exp.duration">
+        </div>
+        <div class="form-group">
+          <label for="exp-description-{{i}}">Description (Bullet points recommended):</label>
+          <textarea id="exp-description-{{i}}" name="exp-description-{{i}}" [(ngModel)]="exp.description" rows="3"></textarea>
+        </div>
+      </div>
+      <button type="button" (click)="addExperience()">+ Add Experience</button>
+    </section>
+
+    <section class="card">
+      <h2>Education</h2>
+      <div *ngFor="let edu of resumeData.education; let i = index" class="education-item">
+        <h3>Education #{{i + 1}}</h3>
+        <div class="form-group">
+          <label for="edu-degree-{{i}}">Degree/Certification:</label>
+          <input type="text" id="edu-degree-{{i}}" name="edu-degree-{{i}}" [(ngModel)]="edu.degree">
+        </div>
+        <div class="form-group">
+          <label for="edu-institution-{{i}}">Institution:</label>
+          <input type="text" id="edu-institution-{{i}}" name="edu-institution-{{i}}" [(ngModel)]="edu.institution">
+        </div>
+        <div class="form-group">
+          <label for="edu-duration-{{i}}">Duration:</label>
+          <input type="text" id="edu-duration-{{i}}" name="edu-duration-{{i}}" [(ngModel)]="edu.duration">
+        </div>
+        <div class="form-group">
+          <label for="edu-description-{{i}}">Notes:</label>
+          <textarea id="edu-description-{{i}}" name="edu-description-{{i}}" [(ngModel)]="edu.description" rows="2"></textarea>
+        </div>
+      </div>
+      <button type="button" (click)="addEducation()">+ Add Education</button>
+    </section>
+
+    <section class="card">
+      <h2>Skills</h2>
+      <div class="skills-list">
+        <div *ngFor="let skill of resumeData.skills; let i = index" class="skill-item">
+          <input type="text" name="skill-{{i}}" [(ngModel)]="resumeData.skills[i]">
+          <button type="button" (click)="removeSkill(i)">X</button>
+        </div>
+      </div>
+      <button type="button" (click)="addSkill()">+ Add Skill</button>
+    </section>
+
+    <button type="submit" [disabled]="!resumeForm.valid" class="submit-button">Generate Resume</button>
+
+  </form>
+</div>

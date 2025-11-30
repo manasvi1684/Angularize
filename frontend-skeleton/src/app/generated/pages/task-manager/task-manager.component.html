@@ -1,0 +1,55 @@
+<div class="task-manager-container">
+  <h1>{{ title }}</h1>
+
+  <div class="add-task">
+    <input
+      type="text"
+      [(ngModel)]="newTaskName"
+      (keyup.enter)="addTask()"
+      placeholder="Add a new task..."
+      aria-label="New task name"
+    />
+    <button (click)="addTask()">Add Task</button>
+  </div>
+
+  <ul class="task-list">
+    <li *ngFor="let task of tasks" [class.completed]="task.completed">
+      <div class="task-item-content">
+        <input
+          type="checkbox"
+          [checked]="task.completed"
+          (change)="markAsDone(task)"
+          [attr.aria-label]="'Mark ' + task.name + ' as ' + (task.completed ? 'not done' : 'done')"
+        />
+        <ng-container *ngIf="!task.editing">
+          <span class="task-name">{{ task.name }}</span>
+          <div class="task-actions">
+            <button class="edit-btn" (click)="editTask(task)" aria-label="Edit task">
+              Edit
+            </button>
+            <button class="remove-btn" (click)="removeTask(task.id)" aria-label="Remove task">
+              Remove
+            </button>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="task.editing">
+          <input
+            #editedTaskInput
+            type="text"
+            [ngModel]="task.name"
+            (keyup.enter)="saveEditedTask(task, editedTaskInput)"
+            (blur)="saveEditedTask(task, editedTaskInput)"
+            class="edit-input"
+            aria-label="Edit task name"
+          />
+          <div class="task-actions">
+            <button class="save-btn" (click)="saveEditedTask(task, editedTaskInput)" aria-label="Save edited task">
+              Save
+            </button>
+          </div>
+        </ng-container>
+      </div>
+    </li>
+    <li *ngIf="tasks.length === 0" class="no-tasks">No tasks yet! Add one above.</li>
+  </ul>
+</div>

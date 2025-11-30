@@ -1,0 +1,35 @@
+<div class="student-list-container">
+  <h2>Student List</h2>
+
+  <div class="add-student-form">
+    <h3>Add New Student</h3>
+    <input type="text" [(ngModel)]="newStudentName" placeholder="Student Name" />
+    <input type="number" [(ngModel)]="newStudentGrade" placeholder="Grade (0-100)" min="0" max="100" />
+    <button (click)="addStudent()">Add Student</button>
+  </div>
+
+  <div class="controls">
+    <input type="text" [(ngModel)]="searchTerm" placeholder="Search students by name..." />
+    <div class="sort-controls">
+      <span>Sort by:</span>
+      <button (click)="setSort('name')" [class.active]="sortKey === 'name'">
+        Name <span *ngIf="sortKey === 'name'">{{ sortDirection === 'asc' ? '⬆️' : '⬇️' }}</span>
+      </button>
+      <button (click)="setSort('grade')" [class.active]="sortKey === 'grade'">
+        Grade <span *ngIf="sortKey === 'grade'">{{ sortDirection === 'asc' ? '⬆️' : '⬇️' }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="filteredAndSortedStudents.length === 0" class="no-students">
+    No students found.
+  </div>
+
+  <ul class="student-items">
+    <li *ngFor="let student of filteredAndSortedStudents" class="student-item">
+      <span>{{ student.name }}</span>
+      <span>Grade: {{ student.grade }}</span>
+      <button (click)="removeStudent(student.id)">Remove</button>
+    </li>
+  </ul>
+</div>

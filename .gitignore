@@ -1,0 +1,12 @@
+node_modules/
+dist/
+venv/
+.env
+.DS_Store
+.angular/
+.idea/
+.vscode/
+
+*.zip
+*.tar
+*.rar

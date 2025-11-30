@@ -1,0 +1,46 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+/**
+ * REFERENCE IMPLEMENTATION - Perfect Angular 17+ Standalone Component
+ * 
+ * This is an example of a correctly structured component with:
+ * - Standalone: true
+ * - All required imports
+ * - Two-way data binding with FormsModule
+ * - Proper TypeScript typing
+ * - Clean structure
+ */
+
+@Component({
+    selector: 'app-example',
+    standalone: true,
+    imports: [CommonModule, FormsModule],
+    templateUrl: './example.component.html',
+    styleUrls: ['./example.component.css']
+})
+export class ExampleComponent {
+    // Data model - always define your state
+    formData = {
+        name: '',
+        email: '',
+        message: ''
+    };
+
+    // Array example for *ngFor
+    items: string[] = ['Item 1', 'Item 2', 'Item 3'];
+
+    // Methods
+    onSubmit() {
+        console.log('Form submitted:', this.formData);
+    }
+
+    addItem() {
+        this.items.push(`Item ${this.items.length + 1}`);
+    }
+
+    removeItem(index: number) {
+        this.items.splice(index, 1);
+    }
+}

@@ -1,0 +1,154 @@
+.student-list-container {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+
+  h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .add-student-form, .controls {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+
+    h3 {
+      width: 100%;
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #555;
+    }
+  }
+
+  input[type="text"],
+  input[type="number"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    flex-grow: 1;
+    min-width: 150px;
+    box-sizing: border-box;
+  }
+
+  button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #0056b3;
+    }
+
+    &.active {
+      background-color: #28a745;
+    }
+  }
+
+  .controls {
+    justify-content: space-between;
+
+    input[type="text"] {
+      flex-grow: 2;
+      margin-right: 15px;
+      min-width: 200px;
+    }
+
+    .sort-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+
+      span {
+        margin-right: 5px;
+        color: #555;
+        white-space: nowrap;
+      }
+
+      button {
+        background-color: #6c757d;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 12px;
+
+        &:hover {
+          background-color: #5a6268;
+        }
+
+        &.active {
+          background-color: #28a745;
+        }
+      }
+    }
+  }
+
+  .no-students {
+    text-align: center;
+    color: #888;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+  }
+
+  .student-items {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+
+    .student-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f0f8ff;
+      border: 1px solid #e0e0e0;
+      padding: 12px 15px;
+      margin-bottom: 8px;
+      border-radius: 5px;
+
+      span {
+        flex-grow: 1;
+        color: #333;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        &:first-child {
+          font-weight: bold;
+          flex-basis: 45%;
+        }
+        &:nth-child(2) {
+          flex-basis: 25%;
+          text-align: right;
+          padding-right: 15px;
+        }
+      }
+
+      button {
+        background-color: #dc3545;
+        padding: 8px 12px;
+        &:hover {
+          background-color: #c82333;
+        }
+      }
+    }
+  }
+}

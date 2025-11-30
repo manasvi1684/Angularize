@@ -1,0 +1,22 @@
+<div class="chat-window">
+  <div #chatFeed class="chat-feed">
+    <div *ngFor="let message of messages" class="message-container"
+      [class.user-message]="message.sender === 'user'"
+      [class.bot-message]="message.sender === 'bot'">
+      <div class="message-bubble">
+        {{ message.text }}
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input-area">
+    <input
+      type="text"
+      placeholder="Type your message here..."
+      [(ngModel)]="newMessage"
+      (keyup.enter)="sendMessage()"
+      class="message-input"
+    />
+    <button (click)="sendMessage()" class="send-button">Send</button>
+  </div>
+</div>

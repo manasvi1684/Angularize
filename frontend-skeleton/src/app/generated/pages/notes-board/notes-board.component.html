@@ -1,0 +1,38 @@
+<div class="notes-board-container">
+  <h1>My Sticky Notes</h1>
+
+  <div class="add-note-section">
+    <textarea
+      [(ngModel)]="newNoteContent"
+      placeholder="Type your new sticky note here..."
+      rows="3"
+      (keyup.enter)="addNote()"
+    ></textarea>
+    <button (click)="addNote()" [disabled]="!newNoteContent.trim()">Add Note</button>
+  </div>
+
+  <div class="notes-grid">
+    <div class="note-card" *ngFor="let note of notes">
+      <ng-container *ngIf="!note.isEditing">
+        <p class="note-content">{{ note.content }}</p>
+        <div class="note-actions">
+          <button class="edit-btn" (click)="editNote(note)">Edit</button>
+          <button class="delete-btn" (click)="deleteNote(note.id)">Delete</button>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="note.isEditing">
+        <textarea
+          [(ngModel)]="note.content"
+          rows="3"
+        ></textarea>
+        <div class="note-actions">
+          <button class="save-btn" (click)="saveEdit(note, note.content)">Save</button>
+          <button class="cancel-btn" (click)="cancelEdit(note)">Cancel</button>
+        </div>
+      </ng-container>
+    </div>
+
+    <p *ngIf="notes.length === 0" class="no-notes-message">No notes yet. Add one!</p>
+  </div>
+</div>

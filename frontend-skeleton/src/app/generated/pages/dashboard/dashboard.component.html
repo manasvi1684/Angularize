@@ -1,0 +1,18 @@
+<div class="dashboard-container">
+  <h1>Resume Builder Dashboard</h1>
+
+  <button class="create-button" (click)="createNewResume()">Create New Resume</button>
+
+  <div class="resume-list">
+    <h2>Your Resumes</h2>
+    <p *ngIf="resumes.length === 0" class="no-resumes-message">No resumes found. Click "Create New Resume" to get started!</p>
+
+    <div *ngFor="let resume of resumes" class="resume-card">
+      <h3>{{ resume.name }}</h3>
+      <p>Last Modified: <span>{{ resume.lastModified | date:'medium' }}</span></p>
+      <button class="edit-button" (click)="editResume(resume.id)">Edit</button>
+      <!-- Example RouterLink usage if routing was fully configured -->
+      <!-- <a [routerLink]="['/resume-editor', resume.id]" class="edit-button">Edit</a> -->
+    </div>
+  </div>
+</div>
